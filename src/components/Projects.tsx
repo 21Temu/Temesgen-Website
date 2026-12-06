@@ -24,6 +24,14 @@ import {
   GitBranch,
   Eye
 } from 'lucide-react';
+const demsImage = new URL('../public/DEMS.png', import.meta.url).href;
+const ecommerceImage = new URL('../public/Ecommerce.png', import.meta.url).href;
+const lmsImage = new URL('../public/LMS.png', import.meta.url).href;
+const personalImage = new URL('../public/personal.png', import.meta.url).href;
+const photoGalleryImage = new URL(
+  '../public/photo Gallery Mobile App.png',
+  import.meta.url
+).href;
 
 interface Project {
   title: string;
@@ -275,144 +283,13 @@ export default function Projects() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Project UI Image Generator
-  const createProjectImage = (
-    title: string,
-    subtitle: string,
-    theme: string,
-    type: 'ecommerce' | 'portfolio' | 'dems'
-  ) => {
-    const content = {
-      ecommerce: `
-        <rect x="25" y="25" width="750" height="450" rx="18" fill="#ffffff"/>
-        <rect x="25" y="25" width="750" height="65" rx="18" fill="#f8fafc"/>
-        <text x="55" y="65" font-size="23" font-weight="bold" fill="#111827">MelakeShop</text>
-        <text x="430" y="64" font-size="14" fill="#475569">Home</text>
-        <text x="490" y="64" font-size="14" fill="#475569">Shop</text>
-        <text x="540" y="64" font-size="14" fill="#475569">About</text>
-        <rect x="650" y="42" width="90" height="32" rx="9" fill="#7c3aed"/>
-        <text x="695" y="63" font-size="12" text-anchor="middle" fill="white">Cart (2)</text>
-        <rect x="45" y="110" width="710" height="210" rx="15" fill="#f3e8ff"/>
-        <text x="75" y="175" font-size="35" font-weight="bold" fill="#1e1b4b">Shop Smarter.</text>
-        <text x="75" y="220" font-size="35" font-weight="bold" fill="#1e1b4b">Live Better.</text>
-        <text x="75" y="255" font-size="15" fill="#64748b">Discover products made for you.</text>
-        <rect x="75" y="275" width="125" height="32" rx="8" fill="#7c3aed"/>
-        <text x="137" y="296" font-size="12" text-anchor="middle" fill="white">Shop Now</text>
-        <rect x="500" y="135" width="190" height="155" rx="15" fill="#ddd6fe"/>
-        <circle cx="595" cy="195" r="55" fill="#a78bfa"/>
-        <path d="M555 185 Q595 135 635 185 L625 245 Q595 270 565 245Z" fill="#4c1d95"/>
-        <rect x="45" y="340" width="210" height="110" rx="12" fill="#f8fafc"/>
-        <rect x="270" y="340" width="210" height="110" rx="12" fill="#f8fafc"/>
-        <rect x="495" y="340" width="260" height="110" rx="12" fill="#f8fafc"/>
-        <g fill="#334155" font-size="14">
-          <text x="65" y="375">Featured Products</text>
-          <text x="290" y="375">Best Sellers</text>
-          <text x="515" y="375">Special Offers</text>
-        </g>
-        <g fill="#7c3aed">
-          <rect x="65" y="390" width="160" height="8" rx="4"/>
-          <rect x="290" y="390" width="150" height="8" rx="4"/>
-          <rect x="515" y="390" width="190" height="8" rx="4"/>
-        </g>
-      `,
-      portfolio: `
-        <rect x="25" y="25" width="750" height="450" rx="18" fill="#111827"/>
-        <rect x="25" y="25" width="750" height="65" rx="18" fill="#172033"/>
-        <circle cx="55" cy="57" r="13" fill="#8b5cf6"/>
-        <text x="80" y="63" font-size="20" font-weight="bold" fill="white">Developer Portfolio</text>
-        <g fill="#cbd5e1" font-size="14">
-          <text x="470" y="62">Home</text>
-          <text x="535" y="62">About</text>
-          <text x="600" y="62">Projects</text>
-          <text x="675" y="62">Contact</text>
-        </g>
-        <circle cx="630" cy="255" r="125" fill="#312e81"/>
-        <circle cx="630" cy="215" r="58" fill="#a78bfa"/>
-        <path d="M535 390 Q540 285 630 285 Q720 285 725 390Z" fill="#4c1d95"/>
-        <text x="70" y="165" font-size="18" fill="#a78bfa">HELLO, I'M</text>
-        <text x="70" y="220" font-size="39" font-weight="bold" fill="white">Software</text>
-        <text x="70" y="265" font-size="39" font-weight="bold" fill="white">Developer.</text>
-        <text x="70" y="305" font-size="16" fill="#cbd5e1">Building modern digital experiences</text>
-        <text x="70" y="330" font-size="16" fill="#cbd5e1">with React, Django and TypeScript.</text>
-        <rect x="70" y="365" width="135" height="38" rx="9" fill="#7c3aed"/>
-        <text x="137" y="389" text-anchor="middle" font-size="13" fill="white">View My Work</text>
-        <rect x="220" y="365" width="115" height="38" rx="9" fill="#263449" stroke="#64748b"/>
-        <text x="277" y="389" text-anchor="middle" font-size="13" fill="white">Contact Me</text>
-      `,
-      dems: `
-        <rect x="25" y="25" width="750" height="450" rx="18" fill="#ffffff"/>
-        <rect x="25" y="25" width="750" height="65" rx="18" fill="#eff6ff"/>
-        <text x="55" y="65" font-size="25" font-weight="bold" fill="#1e40af">DEMS</text>
-        <g fill="#475569" font-size="14">
-          <text x="440" y="63">Home</text>
-          <text x="500" y="63">Courses</text>
-          <text x="570" y="63">About</text>
-          <text x="630" y="63">Contact</text>
-        </g>
-        <rect x="690" y="42" width="60" height="30" rx="8" fill="#2563eb"/>
-        <text x="720" y="62" font-size="12" text-anchor="middle" fill="white">Login</text>
-        <rect x="45" y="110" width="710" height="205" rx="14" fill="#eff6ff"/>
-        <text x="75" y="170" font-size="34" font-weight="bold" fill="#172554">Distance Education</text>
-        <text x="75" y="212" font-size="34" font-weight="bold" fill="#172554">Made Easy.</text>
-        <text x="75" y="250" font-size="15" fill="#475569">Learn anytime, anywhere with online courses.</text>
-        <rect x="75" y="270" width="125" height="32" rx="8" fill="#2563eb"/>
-        <text x="137" y="291" font-size="12" text-anchor="middle" fill="white">Get Started</text>
-        <rect x="510" y="145" width="165" height="105" rx="10" fill="#bfdbfe"/>
-        <rect x="530" y="160" width="125" height="75" rx="5" fill="#2563eb"/>
-        <path d="M520 250 L665 250 L685 265 L500 265Z" fill="#64748b"/>
-        <path d="M570 145 L610 115 L650 145Z" fill="#1e3a8a"/>
-        <rect x="45" y="335" width="210" height="115" rx="12" fill="#f8fafc"/>
-        <rect x="270" y="335" width="210" height="115" rx="12" fill="#f8fafc"/>
-        <rect x="495" y="335" width="260" height="115" rx="12" fill="#f8fafc"/>
-        <g fill="#1e40af" font-size="14" font-weight="bold">
-          <text x="65" y="370">Online Courses</text>
-          <text x="290" y="370">Assessments</text>
-          <text x="515" y="370">Student Dashboard</text>
-        </g>
-        <g fill="#93c5fd">
-          <rect x="65" y="390" width="155" height="9" rx="4"/>
-          <rect x="290" y="390" width="155" height="9" rx="4"/>
-          <rect x="515" y="390" width="195" height="9" rx="4"/>
-        </g>
-      `
-    };
-
-    const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-        <defs>
-          <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${theme}"/>
-            <stop offset="100%" stop-color="#e2e8f0"/>
-          </linearGradient>
-          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".15"/>
-          </filter>
-        </defs>
-        <rect width="800" height="500" fill="url(#background)"/>
-        <circle cx="700" cy="70" r="100" fill="white" opacity=".16"/>
-        <circle cx="70" cy="430" r="110" fill="white" opacity=".2"/>
-        <g filter="url(#shadow)">
-          ${content[type]}
-        </g>
-        <text x="400" y="490" text-anchor="middle" font-size="1" fill="transparent">${title} ${subtitle}</text>
-      </svg>
-    `;
-
-    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-  };
-
   // Project Data
   const projects: Project[] = [
     {
       title: 'E-Commerce Platform',
       description:
         'A modern full-stack e-commerce platform featuring product discovery, secure checkout, inventory management, order tracking, and a powerful administration dashboard.',
-      image: createProjectImage(
-        'E-Commerce Platform',
-        'Online Shopping Experience',
-        '#c4b5fd',
-        'ecommerce'
-      ),
+      image: ecommerceImage,
       tags: ['React', 'Django DRF', 'PostgreSQL', 'Tailwind CSS'],
       liveUrl: 'https://melakeshop.vercel.app',
       githubUrl: '#',
@@ -427,12 +304,7 @@ export default function Projects() {
       title: 'Personal Portfolio',
       description:
         'An interactive multi-language developer portfolio featuring responsive layouts, GitHub integrations, and smooth motion transitions.',
-      image: createProjectImage(
-        'Personal Portfolio',
-        'Developer Portfolio',
-        '#312e81',
-        'portfolio'
-      ),
+      image: personalImage,
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'Motion'],
       liveUrl: 'https://abraham-dereje-mekonnen.vercel.app',
       githubUrl: '#',
@@ -447,12 +319,7 @@ export default function Projects() {
       title: 'Distance Education Management System',
       description:
         'A university distance-learning platform with student registration, course management, online examinations, AI learning assistance, and academic reporting.',
-      image: createProjectImage(
-        'Distance Education Management System',
-        'University Learning Platform',
-        '#93c5fd',
-        'dems'
-      ),
+      image: demsImage,
       tags: ['React', 'Django DRF', 'PostgreSQL', 'AI Integration'],
       liveUrl: 'https://dems-frontend.onrender.com',
       githubUrl: '#',
@@ -462,6 +329,36 @@ export default function Projects() {
       status: 'Live Project',
       details:
         'A university-focused learning management platform that connects students, instructors, department heads, registrars, and administrators with courses, assessments, records, and AI support.'
+    },
+    {
+      title: 'Learning Management System',
+      description:
+        'An online learning platform for accessing courses and educational resources.',
+      image: lmsImage,
+      tags: ['Learning Management', 'Online Education'],
+      liveUrl: 'https://hanna-ck7s.onrender.com/',
+      githubUrl: '#',
+      category: 'Education Platform',
+      number: '04',
+      featured: false,
+      status: 'Live Project',
+      details:
+        'A learning management system that provides a web-based place for learners to engage with online education.'
+    },
+    {
+      title: 'Family Photo Gallery Mobile App',
+      description:
+        'A mobile app concept for collecting, organizing, and sharing family photos.',
+      image: photoGalleryImage,
+      tags: ['Mobile App', 'Photo Gallery'],
+      liveUrl: '#',
+      githubUrl: '#',
+      category: 'Mobile Application',
+      number: '05',
+      featured: false,
+      status: 'Project',
+      details:
+        'A family-focused photo gallery mobile app for keeping memorable photos organized and easy to share.'
     }
   ];
 

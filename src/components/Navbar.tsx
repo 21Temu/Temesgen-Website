@@ -304,7 +304,8 @@ export default function Navbar() {
         whileHover={{ scale: 1.1, rotate: 10 }}
         whileTap={{ scale: 0.9 }}
         onClick={toggleTheme}
-        aria-label="Toggle color theme"
+        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+        aria-pressed={isDark}
         className={cn(
           'relative flex items-center justify-center',
           'rounded-full transition-all duration-300',

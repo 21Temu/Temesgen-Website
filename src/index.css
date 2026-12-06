@@ -8,6 +8,160 @@
   --color-primary-dark: #2563eb;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-width: 320px;
+  font-family: "Inter", "Noto Sans Ethiopic", sans-serif;
+  background: #f8fafc;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(80, 72, 196, 0.16), transparent 50%),
+    #070a12;
+}
+
+::selection {
+  color: #f8fafc;
+  background: rgba(99, 102, 241, 0.42);
+}
+
+main > section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+html.dark main > section,
+html.dark footer {
+  color: #e2e8f0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 24, 0.84) 0%,
+    rgba(7, 10, 18, 0.94) 100%
+  ) !important;
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+html.dark main > section[class~="bg-white"] {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 24, 0.84) 0%,
+    rgba(7, 10, 18, 0.94) 100%
+  ) !important;
+}
+
+html.dark [class~="bg-white"] {
+  background-color: rgba(15, 23, 42, 0.84) !important;
+}
+
+html.dark [class~="bg-white/95"],
+html.dark [class~="bg-white/90"],
+html.dark [class~="bg-white/85"],
+html.dark [class~="bg-white/80"] {
+  background-color: rgba(15, 23, 42, 0.86) !important;
+}
+
+html.dark [class~="bg-white/40"] {
+  background-color: rgba(148, 163, 184, 0.07) !important;
+}
+
+html.dark [class~="bg-white/15"],
+html.dark [class~="bg-white/10"] {
+  background-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+html.dark [class~="bg-slate-50"],
+html.dark [class~="bg-slate-50/90"],
+html.dark [class~="bg-slate-50/80"],
+html.dark [class~="bg-slate-50/60"],
+html.dark [class~="bg-slate-100"] {
+  background-color: rgba(30, 41, 59, 0.72) !important;
+}
+
+html.dark [class~="bg-slate-200"] {
+  background-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+html.dark [class~="bg-indigo-50"],
+html.dark [class~="bg-emerald-50"],
+html.dark [class~="bg-blue-50"] {
+  background-color: rgba(99, 102, 241, 0.13) !important;
+}
+
+html.dark [class~="text-slate-900"] {
+  color: #f1f5f9 !important;
+}
+
+html.dark [class~="text-slate-800"],
+html.dark [class~="text-slate-700"] {
+  color: #dbe5f2 !important;
+}
+
+html.dark [class~="text-slate-600"] {
+  color: #a9b8cb !important;
+}
+
+html.dark [class~="text-slate-500"],
+html.dark [class~="text-slate-400"] {
+  color: #8190a6 !important;
+}
+
+html.dark [class~="border-slate-100"],
+html.dark [class~="border-slate-200"],
+html.dark [class~="border-slate-200/90"],
+html.dark [class~="border-slate-200/80"],
+html.dark [class~="border-slate-200/75"],
+html.dark [class~="border-slate-200/70"],
+html.dark [class~="border-slate-200/60"] {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8190a6;
+}
+
+html.dark [class~="hover:bg-slate-50"]:hover {
+  background-color: rgba(51, 65, 85, 0.75) !important;
+}
+
+.three-background {
+  opacity: 0.7;
+  mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.72) 75%, transparent);
+}
+
+.three-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html:not(.dark) .three-background {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @layer utilities {
   .glass {
     @apply bg-white/10 dark:bg-zinc-900/30 backdrop-blur-md border border-white/20 dark:border-zinc-800/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
@@ -20,13 +174,5 @@
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400;
   }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: "Inter", "Noto Sans Ethiopic", sans-serif;
 }
 

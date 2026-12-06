@@ -219,7 +219,7 @@ export default function About() {
       {/* ======================================
           MAIN SECTION CONTENT
       ====================================== */}
-      <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-6">
+      <div ref={ref} className="relative z-10 max-w-6xl mx-auto px-6">
         {/* Centered Header Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -238,13 +238,13 @@ export default function About() {
         </motion.div>
 
         {/* Interactive Layout: Left Profile Bento + Right 3D Software Studio */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12">
           {/* Left Column: Personal Identity & Bio */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 backdrop-blur-md p-6 sm:p-8 shadow-sm"
+            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 backdrop-blur-md p-5 sm:p-6 shadow-sm"
           >
             <div>
               {/* Profile Image & Avatar Header */}
@@ -305,7 +305,7 @@ export default function About() {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.2 }}
-              className="w-full flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-slate-900 text-slate-100 p-5 sm:p-6 shadow-xl"
+              className="w-full flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-slate-900 text-slate-100 p-4 sm:p-5 shadow-xl"
             >
               {/* Window Header */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-800">
@@ -344,7 +344,7 @@ export default function About() {
               </div>
 
               {/* Code Window Display */}
-              <div className="flex-1 font-mono text-xs sm:text-sm bg-slate-950/80 rounded-xl p-4 border border-slate-800 overflow-x-auto text-emerald-400 leading-relaxed min-h-[220px]">
+              <div className="flex-1 font-mono text-xs sm:text-sm bg-slate-950/80 rounded-xl p-4 border border-slate-800 overflow-x-auto text-emerald-400 leading-relaxed min-h-[170px]">
                 <pre className="text-slate-300">
                   {activeTab === 'profile' && codeSnippets[0].code}
                   {activeTab === 'skills' && codeSnippets[1].code}
@@ -378,13 +378,13 @@ export default function About() {
         </div>
 
         {/* Bottom Bento Section: Technical & Professional Skills */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Minimized & Compact Technical Skills Bento */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-7 rounded-3xl border border-slate-200/90 bg-white/95 backdrop-blur-md p-5 sm:p-6 shadow-sm flex flex-col justify-between"
+            className="lg:col-span-7 rounded-3xl border border-slate-200/90 bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-sm flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -398,11 +398,11 @@ export default function About() {
               </div>
 
               {/* Minimized Skill Items List */}
-              <div className="space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {skills.map((skill, index) => (
                   <div
                     key={skill.name}
-                    className="p-2.5 sm:p-3 rounded-xl bg-slate-50/80 border border-slate-200/60 hover:bg-white hover:shadow-2xs transition-all duration-200"
+                    className="p-2 sm:p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60 hover:bg-white hover:shadow-2xs transition-all duration-200"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
@@ -445,7 +445,7 @@ export default function About() {
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 backdrop-blur-md p-5 sm:p-6 shadow-sm"
+            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 backdrop-blur-md p-4 sm:p-5 shadow-sm"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -458,11 +458,11 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {softSkills.map((skill) => {
                   const Icon = skill.icon;
                   return (
-                    <div key={skill.name} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
+                    <div key={skill.name} className="flex items-center justify-between p-2 rounded-xl bg-slate-50/80 border border-slate-200/60">
                       <div className="flex items-center gap-2.5">
                         <Icon className="w-4 h-4 text-indigo-600" />
                         <span className="text-xs font-bold text-slate-800">{skill.name}</span>
