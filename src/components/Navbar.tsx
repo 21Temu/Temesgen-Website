@@ -1,7 +1,14 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type PointerEvent as ReactPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'motion/react';
+import {
+  motion,
+  AnimatePresence,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform
+} from 'motion/react';
 import {
   Moon,
   Sun,
@@ -27,6 +34,25 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [activeSection, setActiveSection] = useState('home');
+  const scrollProgress = useMotionValue(0);
+  const smoothScrollProgress = useSpring(scrollProgress, {
+    stiffness: 120,
+    damping: 28,
+    mass: 0.2
+  });
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const glowX = useMotionValue(0);
+  const glowY = useMotionValue(0);
+  const navRotateX = useSpring(
+    useTransform(pointerY, [-0.5, 0.5], [1.1, -1.1]),
+    { stiffness: 180, damping: 24 }
+  );
+  const navRotateY = useSpring(
+    useTransform(pointerX, [-0.5, 0.5], [-1.4, 1.4]),
+    { stiffness: 180, damping: 24 }
+  );
+  const navGlow = useMotionTemplate`radial-gradient(480px circle at ${glowX}px ${glowY}px, rgba(129, 140, 248, 0.18), transparent 62%)`;
 
   const [isDark, setIsDark] = useState(() => {
 
@@ -94,6 +120,8 @@ export default function Navbar() {
     const handleScroll = () => {
 
       setIsScrolled(window.scrollY > 30);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.set(maxScroll > 0 ? window.scrollY / maxScroll : 0);
 
       const sections = navLinks
         .map((link) => document.getElementById(link.id))
@@ -116,11 +144,13 @@ export default function Navbar() {
     };
 
     window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
 
     handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
 
   }, []);
@@ -175,6 +205,26 @@ export default function Navbar() {
 
     setIsMenuOpen(false);
 
+  };
+
+  const handleNavPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+
+    pointerX.set(x / bounds.width - 0.5);
+    pointerY.set(y / bounds.height - 0.5);
+    glowX.set(x);
+    glowY.set(y);
+  };
+
+  const resetNavPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    pointerX.set(0);
+    pointerY.set(0);
+    glowX.set(event.currentTarget.clientWidth / 2);
+    glowY.set(event.currentTarget.clientHeight / 2);
   };
 
   // ==========================================
@@ -405,6 +455,12 @@ export default function Navbar() {
 
     <>
 
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothScrollProgress }}
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-cyan-300 via-indigo-500 to-fuchsia-500 shadow-[0_0_16px_rgba(99,102,241,0.7)]"
+      />
+
       <motion.nav
         initial={{
           y: -100,
@@ -433,21 +489,34 @@ export default function Navbar() {
 
         <div
           className={cn(
-            'relative max-w-7xl mx-auto px-4 sm:px-6',
+            'relative max-w-6xl mx-auto px-4 sm:px-6',
             'transition-all duration-500'
           )}
+          style={{ perspective: 1200 }}
         >
 
-          <div
+          <motion.div
+            onPointerMove={handleNavPointerMove}
+            onPointerLeave={resetNavPointer}
+            style={{
+              rotateX: navRotateX,
+              rotateY: navRotateY,
+              transformStyle: 'preserve-3d'
+            }}
             className={cn(
-              'relative flex items-center justify-between',
-              'rounded-2xl px-4 md:px-6',
-              'transition-all duration-500',
+              'relative flex items-center justify-between overflow-hidden',
+              'rounded-[1.35rem] px-4 md:px-6',
+              'transition-all duration-500 transform-gpu',
               isScrolled
-                ? 'py-3 bg-white/80 dark:bg-[#090914]/85 backdrop-blur-2xl border border-zinc-200/80 dark:border-white/10 shadow-[0_10px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_50px_rgba(0,0,0,0.35)]'
-                : 'py-2 bg-white/40 dark:bg-white/[0.02] backdrop-blur-md border border-white/10 dark:border-white/[0.04]'
+                ? 'py-2.5 bg-white/75 dark:bg-[#090914]/78 backdrop-blur-2xl border border-zinc-200/80 dark:border-white/10 shadow-[0_14px_48px_rgba(0,0,0,0.1)] dark:shadow-[0_14px_48px_rgba(0,0,0,0.38)]'
+                : 'py-2 bg-white/35 dark:bg-white/[0.025] backdrop-blur-xl border border-white/30 dark:border-white/[0.06] shadow-[0_12px_42px_rgba(0,0,0,0.06)]'
             )}
           >
+            <motion.div
+              aria-hidden="true"
+              style={{ background: navGlow }}
+              className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-80"
+            />
 
             {/* ==================================
                 LOGO
@@ -611,7 +680,7 @@ export default function Navbar() {
 
             </div>
 
-          </div>
+          </motion.div>
 
           {/* ==================================
               MOBILE NAVIGATION DROPDOWN
