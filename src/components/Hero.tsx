@@ -16,7 +16,7 @@ import {
   GitBranch,
   ArrowUpRight
 } from 'lucide-react';
-import ecommerceImg from '../ecommerce.png';
+import ecommerceImg from '../abu.png';
 
 export default function Hero() {
   const { t } = useTranslation();

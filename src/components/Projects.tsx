@@ -139,7 +139,7 @@ function ProjectCard({
             src={project.image}
             alt={`${project.title} interface preview`}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-contain object-center transition-transform duration-700"
           />
 
           {/* Image Overlay */}
